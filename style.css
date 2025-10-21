@@ -11,16 +11,14 @@
     width: fit-content;
 }
 
-/* Base for all shapes */
+
 .bg-shape {
     position: absolute;
     border-radius: 25px;
     transition: all 0.3s ease;
     border: 10px solid #fff;
-    /* restore the outline for all shapes */
 }
 
-/* Top-right big blue */
 .bg-blue {
     background-color: #4f6ff6;
     width: 295px;
@@ -30,7 +28,6 @@
     z-index: 1;
 }
 
-/* Bottom-left blue */
 .bg-blue2 {
     background-color: #4f6ff6;
     width: 310px;
@@ -44,29 +41,21 @@
 
 .outline-box {
     width: 300px;
-    /* same or slightly bigger than your blue box */
     height: 149px;
     top: -50px;
-    /* adjust position so it aligns nicely */
     right: -117px;
-    /* match blue box position */
     border: 10px solid #fff;
-    /* white border only */
     border-radius: 30px;
     background: transparent;
-    /* no fill */
     position: absolute;
     z-index: 2;
-    /* above blue box but under image */
     pointer-events: none;
-    /* prevents blocking clicks */
     border-left: none;
     border-top: none;
 }
 
 
 
-/* Green fill UNDER image — no border */
 .bg-green-fill {
     background-color: #c8ff70;
     width: 190px;
@@ -75,10 +64,8 @@
     right: -115px;
     z-index: 2;
     border: none;
-    /* remove border so it doesn’t double up */
 }
 
-/* Green outline ABOVE image */
 .bg-green-outline {
     background: transparent;
     border: 8px solid #fff;
@@ -87,11 +74,9 @@
     bottom: -50px;
     right: -115px;
     z-index: 4;
-    /* above the image */
     pointer-events: none;
 }
 
-/* Image stays between fill and outline */
 .image-wrapper img {
     z-index: 3;
     position: relative;
@@ -99,7 +84,6 @@
 }
 
 
-/* Responsive adjustments */
 @media (max-width: 992px) {
 
     .bg-blue,
@@ -148,12 +132,10 @@ body {
     position: relative;
     display: inline-flex;
     align-items: center;
-    /* vertically center text */
     padding: 8px 14px;
     border-radius: 50px;
     border: 1px solid #fff;
     overflow: hidden;
-    /* clip inner elements to rounded corners */
     background: transparent;
     font-size: 0.8rem;
     font-weight: 600;
@@ -161,17 +143,14 @@ body {
     text-transform: uppercase;
     vertical-align: middle;
     line-height: 1;
-    /* control vertical centering precisely */
     margin-top: 30px;
 }
 
-/* black inner box as pseudo-element (70% width) */
 .tag::before {
     content: "";
     position: absolute;
     top: 0;
     left: 0;
-    /* change to right:0 if you want inner box on the right */
     width: 70%;
     height: 100%;
     background: #000;
@@ -180,45 +159,33 @@ body {
     pointer-events: none;
 }
 
-/* base text style - dark, readable on light background */
 .tag-text {
     position: relative;
     z-index: 2;
-    /* on top of pseudo-element */
     display: inline-block;
     padding: 0 6px;
-    /* small padding so text isn't flush to edges */
     white-space: nowrap;
 }
 
-/* the "real" text used by screen readers and for copy selection */
 .tag-text-dark {
     color: #222;
-    /* dark text outside black area */
 }
 
-/* the white duplicate sits above and is clipped to the inner box width */
 .tag-text-white {
     position: absolute;
     left: 0;
     top: 0;
     height: 100%;
     width: 70%;
-    /* same width as the pseudo-element */
     display: inline-flex;
     align-items: center;
     padding: 0 6px;
     color: #fff;
-    /* white text over black box */
     z-index: 3;
-    /* above the black box pseudo-element and dark text */
     overflow: hidden;
-    /* ensure duplicate is clipped to width */
     pointer-events: none;
-    /* avoid interaction blockade */
 }
 
-/* Responsive: reduce inner box width on very small screens if needed */
 @media (max-width: 420px) {
 
     .tag::before,
@@ -297,7 +264,7 @@ body {
   border-radius: 20px;
   color: #fff;
   padding: 2rem;
-  overflow: hidden; /* keeps image inside rounded edges */
+  overflow: hidden;
   top: 80px;
 }
 
@@ -306,11 +273,10 @@ body {
   position: absolute;
   inset: 0;
   background: url("asterix_icon__1_-removebg-preview.png") right/contain no-repeat;
-  opacity: 0.15; /* adjust how visible it is */
+  opacity: 0.15;
   z-index: 0;
 }
 
-/* Ensure text stays on top */
 .blue-box h4,
 .blue-box p {
   position: relative;
@@ -343,7 +309,6 @@ body {
     text-transform: uppercase;
     vertical-align: middle;
     line-height: 1;
-    /* control vertical centering precisely */
     margin-top: 30px;
     max-width: 180px;
 }
@@ -369,13 +334,11 @@ body {
     margin-bottom: 200px;
 }
 
-/* Base hidden state */
 .fade-left {
   opacity: 0;
   transform: translateX(-50px);
   transition: all 0.8s ease-out;
 }
-
 
 .fade-up {
   opacity: 0;
@@ -400,10 +363,9 @@ body {
 
 .fade-hidden {
   opacity: 0;
-  transition: opacity 0.5s ease-out; /* smooth fade */
+  transition: opacity 0.5s ease-out;
 }
 
-/* Active state (when scrolled into view) */
 .fade-left.active {
   opacity: 1;
   transform: translateX(0);
